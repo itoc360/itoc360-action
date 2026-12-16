@@ -25,11 +25,17 @@ are derived from the workflow that raised the alert.
 
 ## Setup
 
-1. In the [ITOC360 app](https://itoc360.app), create a source and copy its
-   token.
+1. In the [ITOC360 app](https://itoc360.app), create a source, choose
+   **Zapier** as its provider, and copy its token.
 2. In your repository, go to **Settings → Secrets and variables → Actions** and
    add it as `ITOC360_TOKEN`.
 3. Add the step above to your workflow.
+
+The action sends the payload the Zapier provider expects (`id`, `title`,
+`status`, `severity`, `message`). A source configured for any other provider
+rejects it with `400 Invalid payload`. See the
+[Zapier integration guide](https://docs.itoc360.com/integrations/inbound-integrations/workflow-and-automation/zapier-integration)
+for the fields.
 
 > The token raises alerts in your organization. Keep it in repository secrets
 > and never inline it in a workflow file.
@@ -155,6 +161,7 @@ so run `npm run build` and commit the result whenever you touch `src/`.
 - [itoc360.com](https://www.itoc360.com) — product
 - [itoc360.app](https://itoc360.app) — sign in
 - [docs.itoc360.com](https://docs.itoc360.com) — documentation
+- [Zapier integration guide](https://docs.itoc360.com/integrations/inbound-integrations/workflow-and-automation/zapier-integration) — the payload this action sends
 - [@itoc360/sdk](https://www.npmjs.com/package/@itoc360/sdk) — the TypeScript SDK this action is built on
 - [itoc360-go](https://github.com/itoc360/itoc360-go) · [itoc360 on PyPI](https://pypi.org/project/itoc360/) — the other SDKs
 
